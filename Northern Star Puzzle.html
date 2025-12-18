@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>The Tournament of the Northern Star</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle, #0b1d3a, #000);
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+
+    h2 {
+      margin-top: 40px;
+      color: #ffd700;
+    }
+
+    input {
+      width: 120px;
+      padding: 8px;
+      margin: 5px;
+      text-align: center;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      padding: 12px 25px;
+      margin-top: 30px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-size: 20px;
+    }
+
+    .secret {
+      font-size: 28px;
+      color: #7fffd4;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🌌 The Tournament of the Northern Star</h1>
+  <p>Enter the correct order of the Horoscopes</p>
+
+  <!-- TRIAL 1 -->
+  <h2>🜂 Trial I — The Trial of Time</h2>
+  <input id="t1_1">
+  <input id="t1_2">
+  <input id="t1_3">
+  <input id="t1_4">
+  <div class="result" id="r1"></div>
+
+  <!-- TRIAL 2 -->
+  <h2>🜁 Trial II — The Trial of Life</h2>
+  <input id="t2_1">
+  <input id="t2_2">
+  <input id="t2_3">
+  <input id="t2_4">
+  <div class="result" id="r2"></div>
+
+  <!-- TRIAL 3 -->
+  <h2>🜄 Trial III — The Trial of World</h2>
+  <input id="t3_1">
+  <input id="t3_2">
+  <input id="t3_3">
+  <input id="t3_4">
+  <div class="result" id="r3"></div>
+
+  <button onclick="checkAll()">✨ Invoke the Northern Star</button>
+
+<!--Challenger, here lies the Cup of Orion-->
+<!--https://drive.google.com/file/d/1gvd0TiaKrg2_RaCxkfhfb16ltwvvFwkW/view-->
+
+  <div class="secret" id="final"></div>
+
+  <script>
+    function checkAll() {
+      const trial1 = ["aries", "taurus", "gemini", "cancer"];
+      const trial2 = ["leo", "virgo", "libra", "scorpio"];
+      const trial3 = ["sagittarius", "capricorn", "aquarius", "pisces"];
+
+      const user1 = [
+        t1_1.value.toLowerCase(),
+        t1_2.value.toLowerCase(),
+        t1_3.value.toLowerCase(),
+        t1_4.value.toLowerCase()
+      ];
+
+      const user2 = [
+        t2_1.value.toLowerCase(),
+        t2_2.value.toLowerCase(),
+        t2_3.value.toLowerCase(),
+        t2_4.value.toLowerCase()
+      ];
+
+      const user3 = [
+        t3_1.value.toLowerCase(),
+        t3_2.value.toLowerCase(),
+        t3_3.value.toLowerCase(),
+        t3_4.value.toLowerCase()
+      ];
+
+      let code = "";
+
+      if (JSON.stringify(user1) === JSON.stringify(trial1)) {
+        r1.innerHTML = "✨Destiny fulfilled... Secret Code: <b>Hu</b>";
+        code += "Hu";
+      } else {
+        r1.innerHTML = "❌ The stars remain silent. Try again.";
+      }
+
+      if (JSON.stringify(user2) === JSON.stringify(trial2)) {
+        r2.innerHTML = "✨ Destiny fulfilled... Secret Code: <b>nt</b>";
+        code += "nt";
+      } else {
+        r2.innerHTML = "❌ The stars remain silent. Try again.";
+      }
+
+      if (JSON.stringify(user3) === JSON.stringify(trial3)) {
+        r3.innerHTML = "✨ Destiny fulfilled... Secret Code: <b>er</b>";
+        code += "er";
+      } else {
+        r3.innerHTML = "❌ The stars remain silent. Try again.";
+      }
+
+      if (code === "Hunter") {
+        final.innerHTML = "🏆 The Key Code of Orion UNLOCKED : <b>HUNTER</b>";
+      } else {
+        final.innerHTML = "";
+      }
+    }
+  </script>
+
+</body>
+</html>
